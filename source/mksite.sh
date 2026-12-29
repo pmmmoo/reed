@@ -1,0 +1,1 @@
+set -e; cd ~/b; bash build.sh; mkdir -p site; cp app.html site/index.html; H=$(sha256sum site/index.html | cut -d' ' -f1); sed "s/__HASH__/$H/" sw.src.js > site/sw.js; node --check site/sw.js; touch site/.nojekyll; ls -la site

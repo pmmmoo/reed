@@ -1,0 +1,28 @@
+# Four highlight colours, clicking without sound, and the voice in memory only when needed. Input: output of patch8.py
+import sys
+s=open(sys.argv[1],encoding='utf8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r('if(a)return Oe(a);Ct.state="none"','if(a){if(kt)return Oe(a);Ct.state="idle",fe();return}Ct.state="none"')
+r('j("setup").hidden=a==="ready",','j("setup").hidden=a==="ready"||a==="idle"||a==="starting",')
+r('async function pe(){if(','async function pe(){if(kt&&Ct.state==="idle")wake();if(')
+r('Ct.state==="starting"?"Starting the voice\\u2026"','Ct.state==="starting"||Ct.state==="idle"?"Starting the voice\\u2026"') if s.count('Ct.state==="starting"?"Starting the voice\\u2026"')==1 else r('Ct.state==="starting"?"Starting the voice…"','Ct.state==="starting"||Ct.state==="idle"?"Starting the voice…"')
+r('j("flow").checked=flowOn();','j("flow").checked=flowOn(),j("waking").hidden=!(kt&&Ct.state==="starting"&&!jt.has(Fe(it.sec,it.sent)));')
+r('Ct.state==="none"&&ra();let a=Fe(','Ct.state==="none"&&ra();let sel=picked();if(sel&&Ce===it.sec)return playFrom(sel);let a=Fe(')
+r('i>=0&&qt(it.sec,headOf(s.list,i),!0)','i>=0&&goTo(it.sec,headOf(s.list,i))')
+r('::highlight(now){background-color:var(--mark)}','::highlight(now){background-color:var(--now)}')
+r('nn[t.id]=(await readNotes(t.id)).length','nn[t.id]=markCount(await readNotes(t.id))')
+r('nn[t.id]?`${nn[t.id]} ${nn[t.id]===1?"note":"notes"}`:""','nn[t.id]')
+r('<button id="addNote" class="main" hidden>Add note</button>','<div id="tools" role="toolbar" aria-label="Highlight" hidden><button id="addNote">Add note</button><button id="dropInk" hidden>Remove</button></div>\n<div id="waking" role="status" hidden>Starting the voice…</div>')
+r('<blockquote id="noteQuote"></blockquote>','<blockquote id="noteQuote"></blockquote><div id="noteColors" role="radiogroup" aria-label="Colour"></div>')
+r('</dialog>\n<input type="file" id="noteFile"','</dialog>\n<dialog id="namesEdit" aria-labelledby="namesHead"><form id="namesForm"><h2 id="namesHead">Colour names</h2><p class="quiet">Optional. Leave a name empty to keep the colour’s own name.</p><div id="nameList"></div><div class="bar"><button type="button" id="namesCancel">Cancel</button><button class="main">Save</button></div></form></dialog>\n<input type="file" id="noteFile"')
+r('Select a passage in the text, then choose Add note. Or press N to add a note to the sentence being read.</p>','Select text, then choose a colour or Add note. Or press N to add a note to the marked sentence.</p>\n    <div id="noteFilter" role="group" aria-label="Show colours" hidden></div>\n    <button id="namesBtn" class="plain" hidden>Name the colours</button>\n    <p id="noteFew" class="quiet" hidden>Nothing in this colour yet.</p>')
+r('Notes are stored in this browser.','Highlights and notes are stored in this browser.')
+r('>Export all notes<','>Export highlights and notes<'); r('>Import notes<','>Import<')
+r('Click any sentence to start there. F turns full screen on and off, and N adds a note.','Click a sentence to move the marker there, then press Space to listen. Select text to highlight it, with the buttons or the keys 1 to 4. N adds a note, and F turns full screen on and off.')
+r('{type:"text/javascript"}))),fe();try{await lr()}','{type:"text/javascript"}))),Ct.state="idle",fe();try{await lr()}')
+r('.catch(()=>null);a&&Oe(a)})();','.catch(()=>null);a||Ct.state!=="idle"||(Ct.state="none",fe())})();')
+r('Mt=a=>{if(a<0||a>=ht.count)','Mt=a=>{if(!ht||a<0||a>=ht.count)')
+r('window.readerDebug=async()=>',open('/root/b/idle.js',encoding='utf8').read()+'\nwindow.readerDebug=async()=>')
+open(sys.argv[2],'w',encoding='utf8').write(s)

@@ -1,0 +1,27 @@
+#noteEdit textarea{font:inherit;color:inherit;width:100%;box-sizing:border-box;min-height:130px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px}
+#fullOut{display:none}header{overflow-x:auto}header button{white-space:nowrap;flex:none}#title{min-width:60px}
+#view{position:relative}
+#marks button{position:absolute;min-height:32px;width:32px;height:32px;padding:6px;color:var(--soft)}#marks svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+::highlight(noted){text-decoration:underline 2px;text-underline-offset:4px}
+#tools{position:fixed;z-index:5;display:flex;align-items:center;gap:2px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #0004}#tools[hidden]{display:none}#tools>button{padding:6px 9px;white-space:nowrap}#tools [aria-pressed=true] .dot{outline:2px solid var(--ink);outline-offset:2px}
+body{--yellow:light-dark(#ffe873,#6a5900);--green:light-dark(#b8ecae,#1f5d35);--blue:light-dark(#b3dbff,#1d5080);--pink:light-dark(#ffbfca,#80304a);--now:light-dark(#0000001f,#ffffff2e)}
+[data-color=yellow]{--c:var(--yellow)}[data-color=green]{--c:var(--green)}[data-color=blue]{--c:var(--blue)}[data-color=pink]{--c:var(--pink)}
+.dot{display:block;flex:none;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--c);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}.ink[data-color]{background:var(--c);color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px;border-radius:3px}
+::highlight(ink-yellow){background-color:var(--yellow)}::highlight(ink-green){background-color:var(--green)}::highlight(ink-blue){background-color:var(--blue)}::highlight(ink-pink){background-color:var(--pink)}
+#noteFilter{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}#noteFilter[hidden]{display:none}#noteFilter button{display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;font-size:14px;border:1px solid var(--line);max-width:100%;overflow-wrap:anywhere;text-align:start}#noteFilter .dot{width:14px;height:14px}#noteFilter [aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
+#noteColors{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px}#noteColors label{display:flex;align-items:center;gap:7px;min-height:36px;cursor:pointer}#noteColors input{position:absolute;opacity:0}#noteColors :checked+.dot{outline:2px solid var(--ink);outline-offset:2px}#noteColors :focus-visible+.dot{outline:3px solid Highlight}
+#nameList label{display:flex;align-items:center;gap:12px;margin-block:8px}#nameList input{flex:1;min-width:0;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#waking{display:none}[data-full]:not([data-peek]) #waking:not([hidden]){display:block;position:fixed;z-index:4;left:50%;translate:-50%;bottom:24px;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+body[data-full]:has(#play[data-on="1"]) #setup{opacity:1;pointer-events:auto}
+#notes{width:330px;flex:none;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border-inline-start:1px solid var(--line);padding:14px 16px 24px;box-sizing:border-box}
+#notes h2{font-size:18px;margin:0}#notes h3{font-size:14px;color:var(--soft);margin:20px 0 4px;font-weight:600}#notes .bar{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#noteList .one{border-bottom:1px solid var(--line);padding-block:6px}#noteList .go{display:block;width:100%;text-align:start;padding:8px;overflow-wrap:anywhere}#noteList q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:15px/1.45 Charter,"Iowan Old Style",Georgia,serif;color:var(--soft)}#noteList .go .said{display:block;margin-top:4px;white-space:pre-wrap}#noteList .plain{padding:4px 8px;min-height:32px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px 22px;width:min(520px,calc(100vw - 32px));box-sizing:border-box}dialog::backdrop{background:#0006}dialog h2{margin:0 0 8px;font-size:20px}#noteQuote{margin:0 0 12px;max-height:130px;overflow:auto;color:var(--soft);font:16px/1.5 Charter,"Iowan Old Style",Georgia,serif}dialog .bar{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+#backup{margin-top:28px;font-size:14px;color:var(--soft)}
+[data-full] header,[data-full] #side,[data-full] #settings,[data-full] #notes{display:none}
+[data-full]:not([data-peek]) :is(#setup,#player){opacity:0;pointer-events:none}[data-full]:not([data-peek],[data-cursor]){cursor:none}
+[data-full] :is(#player,#setup,#note){position:fixed;inset-inline:0;z-index:4;transition:opacity .2s}[data-full] #player{bottom:0}[data-full] #setup{top:0}[data-full] #note{top:0}[data-full] #back2{bottom:calc(var(--strip,74px) + 24px)}
+[data-full] #fullOut{display:block}[data-full] #view{padding-top:56px}
+@media(prefers-reduced-motion:reduce){[data-full] *{transition:none!important}}
+@media(max-width:899px){#notes{position:absolute;inset:0 0 0 auto;z-index:2;box-shadow:0 0 32px #0004}}
+#notes[hidden]{display:none}#notes .bar,#noteFilter,#namesBtn{flex:none}#namesBtn{align-self:start;padding-inline:8px}#noteList{overflow:auto;flex:1;min-height:0}
