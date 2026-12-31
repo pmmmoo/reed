@@ -26,11 +26,12 @@ async function alignOf(doc, rulesOf) {
   for (const [s, w, v, high] of sheets.flat()) try { for (const a of doc.querySelectorAll(s)) put(a, w + (high ? 1e9 : 0), v); } catch {}
   for (const a of doc.querySelectorAll('[style*="text-align"]')) if (a.style?.textAlign) put(a, 1e8, a.style.textAlign);
   const verse = a => /(?:^|[\s:_-])(?:poem|poetry|verse|stanza|lyrics?)(?![a-z])/i.test((a.getAttribute('class') || '') + ' ' + (a.getAttribute('epub:type') || ''));
+  const rtl = isRtl(doc.documentElement.textContent); // there the right edge is simply where lines start
   const look = a => {
     if (!a || a.nodeType !== 1) return 'n';
     if (done.has(a)) return done.get(a);
     const v = set.get(a)?.[1], up = look(a.parentNode);
-    let o = !v || /inherit|unset/.test(v) ? up : /center|middle/.test(v) ? 'c' : /right|^end/.test(v) ? 'r' : up === 's' ? 's' : 'n';
+    let o = !v || /inherit|unset/.test(v) ? up : /center|middle/.test(v) ? 'c' : /right|^end/.test(v) && !rtl ? 'r' : up === 's' ? 's' : 'n';
     if (o === 'n' && (verse(a) || a.localName === 'p' && a.getElementsByTagName('br').length > 1)) o = 's';
     done.set(a, o); return o;
   };
