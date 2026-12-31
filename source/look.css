@@ -1,0 +1,9 @@
+:root[data-theme=warm]{color-scheme:light;--bg:#f8eed9;--ink:#43301f;--soft:#75604a;--line:#dfd0b0;--panel:#f1e4c8;--mark:#f3d27a;--band:#ead9b4;--bandink:#43301f;--key:#5a3f28;--keyink:#fdf6e6}
+[data-theme=warm] body{--yellow:#ffdc4a;--green:#a9dc93;--blue:#a5cdf2;--pink:#ffafb4;--now:#43301f24}
+[data-theme=warm][data-marker=orange] ::highlight(now){background-color:#ffc58c;text-decoration-color:#c25200}
+:root{--font:Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif}[data-font=georgia]{--font:Georgia,serif}[data-font=palatino]{--font:Palatino,"Palatino Linotype",serif}[data-font=times]{--font:"Times New Roman",Times,serif}[data-font=helvetica]{--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+/* dark letters on a light page look thinner than light ones on black: drawing them a second time, partly see-through, makes up for it (an outline does not work under ::highlight) */
+#text{--more:0%;text-shadow:0 0 0 color-mix(in srgb,currentcolor var(--more),transparent)}:is([data-theme=light],[data-theme=warm]) #text{--more:70%}@media(prefers-color-scheme:light){:root:not([data-theme]) #text{--more:70%}}
+#text ::highlight(now){text-shadow:0 0 0 color-mix(in srgb,var(--ink) var(--more),transparent)}[data-marker=inverted] #text ::highlight(now){text-shadow:0 0 0 color-mix(in srgb,var(--bg) var(--more),transparent)}[data-marker=faded] #text ::highlight(now){text-shadow:0 0 0 color-mix(in srgb,var(--ink) calc(var(--more)*var(--fadeN,0)),transparent)}
+#settings #font{font-size:12.5px;min-height:30px;padding:3px 6px}#settings label.line{min-height:38px}
+#text ::highlight(ink-yellow),#text ::highlight(ink-green),#text ::highlight(ink-blue),#text ::highlight(ink-pink){text-shadow:0 0 0 color-mix(in srgb,color-mix(in srgb,var(--bg) var(--fadeInk,0%),var(--ink)) var(--more),transparent)}

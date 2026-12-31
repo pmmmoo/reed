@@ -81,7 +81,7 @@ function drawHere() {
 /** How far the other sentences fade into the background, in percent. Each marker style keeps its own setting. */
 function showFade() {
   const a = ft.fade[ft.marker] ?? 0, t = ft.marker === 'faded' ? 15 + .7 * a : .85 * a, e = document.documentElement.style;
-  j('fade').value = a; e.setProperty('--fade', t + '%'); e.setProperty('--fadeInk', t * .55 + '%');
+  j('fade').value = a; e.setProperty('--fade', t + '%'); e.setProperty('--fadeN', t / 100); e.setProperty('--fadeInk', t * .55 + '%');
 }
 j('fade').oninput = a => { ft.fade = { ...ft.fade, [ft.marker]: +a.target.value }; showFade(); Te(); };
 

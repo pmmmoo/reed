@@ -25,5 +25,5 @@ The Apache licence text is at <https://www.apache.org/licenses/LICENSE-2.0>.
 
 ## Source
 
-`index.html` is built from `source/`: `base.html` is an earlier version of the app, `patch5.py` to `patch13.py` change it and add the `.js` and `.css` files next to them, and `mksite.sh` runs everything and writes `index.html` and `sw.js`. The scripts expect the files in `~/b`.
+`index.html` is built from `source/`: `base.html` is an earlier version of the app, `patch5.py` to `patch14.py` change it and add the `.js` and `.css` files next to them, and `mksite.sh` runs everything and writes `index.html` and `sw.js`. The scripts expect the files in `~/b`.
 The German and French dictionaries come from the Python package `espeakng_loader`, and `pw.js` needs the npm package `phonon-tts` 0.10.1.

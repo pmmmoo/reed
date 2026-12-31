@@ -253,7 +253,16 @@ function peek(a = 700) {
   document.body.dataset.peek = '1'; clearTimeout(peekTimer);
   peekTimer = setTimeout(() => { if (playerBusy()) return peek(); if (j('player').contains(document.activeElement)) document.activeElement.blur(); delete document.body.dataset.peek; }, a);
 }
-/** The mouse pointer shows while it moves; the player only when it enters the strip where the player sits. */
+/** The same for the top bar, which also stays while something opened from it is open. */
+let topTimer = 0;
+function topBusy() { return j('settings').hidden === false || !j('side').hidden || !j('notes').hidden || document.querySelector('header').matches(':hover') || tabbed && document.querySelector('header').contains(document.activeElement); }
+function peekTop(a = 700) {
+  if (!document.body.dataset.full) return;
+  document.body.style.setProperty('--head', document.querySelector('header').offsetHeight + 'px');
+  document.body.dataset.top = '1'; clearTimeout(topTimer);
+  topTimer = setTimeout(() => { if (topBusy()) return peekTop(); if (document.querySelector('header').contains(document.activeElement)) document.activeElement.blur(); delete document.body.dataset.top; }, a);
+}
+/** The mouse pointer shows while it moves; the player and the top bar only when it enters the strip where they sit. */
 let cursorTimer = 0;
 function pointerMoved(y) {
   if (!document.body.dataset.full) return;
@@ -261,12 +270,15 @@ function pointerMoved(y) {
   document.body.dataset.cursor = '1'; clearTimeout(cursorTimer);
   cursorTimer = setTimeout(() => { delete document.body.dataset.cursor; }, 2500);
   if (y >= innerHeight - j('player').offsetHeight) peek();
+  if (y <= document.querySelector('header').offsetHeight) peekTop();
 }
+let sideWas = true;
 function setFull(a) {
   const t = document.body, e = j('view'); if (!!t.dataset.full === a || a && !ht) return;
   const s = e.getBoundingClientRect(), i = document.caretRangeFromPoint?.(j('text').getBoundingClientRect().left + 40, s.top + 60), n = i && j('text').contains(i.startContainer) ? i.getBoundingClientRect().top - s.top : null;
-  a ? t.dataset.full = '1' : (delete t.dataset.full, delete t.dataset.peek, delete t.dataset.cursor); clearTimeout(peekTimer);
-  if (a) j('settings').hidden = true, showNotes(false), document.activeElement?.blur?.();
+  a ? t.dataset.full = '1' : (delete t.dataset.full, delete t.dataset.peek, delete t.dataset.top, delete t.dataset.cursor); clearTimeout(peekTimer); clearTimeout(topTimer);
+  if (a) closeSettings(), showNotes(false), sideWas = j('side').hidden, document.activeElement?.blur?.();
+  j('side').hidden = a || sideWas; j('tocBtn').setAttribute('aria-expanded', !j('side').hidden);
   const back = () => { if (n === null) return; const r = i.getBoundingClientRect(); if (r.top || r.height) e.scrollTop += r.top - e.getBoundingClientRect().top - n; drawNotes(); };
   requestAnimationFrame(back); setTimeout(back, 350);
 }
@@ -276,10 +288,14 @@ function full(a = !document.body.dataset.full) {
   else { setFull(false); document.fullscreenElement && document.exitFullscreen().catch(() => {}); }
 }
 document.addEventListener('fullscreenchange', () => { document.fullscreenElement || setFull(false); });
-j('fullBtn').onclick = () => full(true); j('fullOut').onclick = () => full(false);
+j('fullBtn').onclick = () => full(); j('fullOut').onclick = () => full(false);
 let peekAt = null;
 addEventListener('mousemove', a => { const t = peekAt; peekAt = [a.screenX, a.screenY]; if (t && Math.hypot(a.screenX - t[0], a.screenY - t[1]) > 2) pointerMoved(a.clientY); }, { passive: true });
 j('player').addEventListener('focusin', () => peek());
+document.querySelector('header').addEventListener('focusin', () => peekTop());
+// in full screen the contents and the notes lie over the text: a click beside them, or on a chapter, closes them
+addEventListener('pointerdown', a => { if (document.body.dataset.full && !a.target.closest('#side,#notes,header,#player,#tools,#menu,dialog')) j('side').hidden || j('tocBtn').click(), j('notes').hidden || showNotes(false); });
+j('toc').addEventListener('click', a => { if (document.body.dataset.full && a.target.closest('button')) j('side').hidden || j('tocBtn').click(); });
 addEventListener('keydown', a => {
   if (!ht || a.metaKey || a.ctrlKey || a.altKey || document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA/.test(a.target.tagName)) return;
   if (a.key === 'f' || a.key === 'F') a.preventDefault(), full();

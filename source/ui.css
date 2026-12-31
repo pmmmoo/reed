@@ -18,9 +18,10 @@ body[data-full]:has(#play[data-on="1"]) #setup{opacity:1;pointer-events:auto}
 #noteList .one{border-bottom:1px solid var(--line);padding-block:6px}#noteList .go{display:block;width:100%;text-align:start;padding:8px;overflow-wrap:anywhere}#noteList q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:15px/1.45 Charter,"Iowan Old Style",Georgia,serif;color:var(--soft)}#noteList .go .said{display:block;margin-top:4px;white-space:pre-wrap}#noteList .plain{padding:4px 8px;min-height:32px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px 22px;width:min(520px,calc(100vw - 32px));box-sizing:border-box}dialog::backdrop{background:#0006}dialog h2{margin:0 0 8px;font-size:20px}#noteQuote{margin:0 0 12px;max-height:130px;overflow:auto;color:var(--soft);font:16px/1.5 Charter,"Iowan Old Style",Georgia,serif}dialog .bar{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 #backup{margin-top:28px;font-size:14px;color:var(--soft)}
-[data-full] header,[data-full] #side,[data-full] #settings,[data-full] #notes{display:none}
-[data-full]:not([data-peek]) :is(#setup,#player){opacity:0;pointer-events:none}[data-full]:not([data-peek],[data-cursor]){cursor:none}
-[data-full] :is(#player,#setup,#note){position:fixed;inset-inline:0;z-index:4;transition:opacity .2s}[data-full] #player{bottom:0}[data-full] #setup{top:0}[data-full] #note{top:0}[data-full] #back2{bottom:calc(var(--strip,74px) + 24px)}
+[data-full] header{position:fixed;inset:0 0 auto;z-index:5;background:var(--bg);transition:opacity .2s}[data-full]:not([data-top]) header{opacity:0;pointer-events:none}
+[data-full] :is(#side,#notes){position:fixed;inset-block:0;z-index:3;padding-top:calc(var(--head,62px) + 14px);box-shadow:0 0 32px #0004}[data-full] #side{left:0}[data-full] #notes{right:0}
+[data-full]:not([data-peek]) :is(#setup,#player){opacity:0;pointer-events:none}[data-full]:not([data-peek],[data-top],[data-cursor]){cursor:none}
+[data-full] :is(#player,#setup,#note){position:fixed;inset-inline:0;z-index:4;transition:opacity .2s}[data-full] #player{bottom:0}[data-full] :is(#setup,#note){top:0}[data-full][data-top] :is(#setup,#note){top:var(--head)}[data-full] #back2{bottom:calc(var(--strip,74px) + 24px)}
 [data-full] #fullOut{display:block}[data-full] #view{padding-top:56px}
 @media(prefers-reduced-motion:reduce){[data-full] *{transition:none!important}}
 @media(max-width:899px){#notes{position:absolute;inset:0 0 0 auto;z-index:2;box-shadow:0 0 32px #0004}}

@@ -1,6 +1,6 @@
 // Keeps reed on this computer, so that it opens without internet. Only the app itself is kept here:
 // books, notes and voices are stored by the app, never sent anywhere.
-const VERSION = '2433e2b3379ccc805b21974164048b0be034ca3949caf05b58b7112e95e2980a', NAME = 'reed-' + VERSION, PAGE = new URL('./', self.location).href;
+const VERSION = '8aacb468f58f76269cf19a7f77fa179049401b7bdfd369447d5371bce331a27f', NAME = 'reed-' + VERSION, PAGE = new URL('./', self.location).href;
 const hex = async a => [...new Uint8Array(await crypto.subtle.digest('SHA-256', a))].map(t => t.toString(16).padStart(2, '0')).join('');
 async function page() {
   // the copy the browser just loaded, or else a fresh one; it has to be exactly this version
