@@ -1,0 +1,6 @@
+[data-align=center] #text{text-align:center}[data-align=right] #text{text-align:right}[data-align=justify] #text{text-align:justify}
+#text :is(h1,h2,h3,h4,h5,h6,pre,table,address),:is([data-align=center],[data-align=right]) #text :is(ul,ol,dl){text-align:start}
+#text :is([data-al=s],[data-al=n]){text-align:start}#text [data-al=c]{text-align:center}#text [data-al=r]{text-align:right}#text span[data-al]{display:block}
+[data-align=center] #text [data-al=n]{text-align:center}[data-align=right] #text [data-al=n]{text-align:right}[data-align=justify] #text [data-al=n]{text-align:justify}
+#text :is(h1,h2,h3,h4,h5,h6,pre,table,address)[data-al=n]{text-align:start!important}
+.seg.pics label>span{padding:5px 10px}.pics svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
